@@ -130,7 +130,7 @@ pub enum StlFormat {
 
 /// Extras key under which the auto-injected unique-vertex count
 /// surfaces on `Primitive::extras` when an [`StlEncoder`] is
-/// configured with [`StlEncoder::with_auto_inject_unique_count(true)`]
+/// configured with [`StlEncoder::with_auto_inject_unique_count(true)`](crate::encoder::StlEncoder::with_auto_inject_unique_count)
 /// and the scene's [`EncodeStats::share_factor`] exceeds the
 /// [`AUTO_INJECT_SHARE_FACTOR_THRESHOLD`].
 ///

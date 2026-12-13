@@ -1,5 +1,5 @@
 //! Mesh topology utilities — opt-in, non-mutating analysis built on
-//! the same bit-exact edge model used by [`crate::validate`].
+//! the same bit-exact edge model used by [`fn@crate::validate`].
 //!
 //! STL files have no native concept of connected components: the
 //! format is a flat triangle soup with implicit position-equality
@@ -12,7 +12,7 @@
 //! 2. Compute the Euler characteristic `χ = V − E + F` per shell so
 //!    closed-genus diagnostics can fire on assemblies whose
 //!    individual shells are each closed even though the file as a
-//!    whole is not "watertight" by [`crate::validate`]'s global
+//!    whole is not "watertight" by [`fn@crate::validate`]'s global
 //!    edge-use count.
 //! 3. Apply trivial bit-exact-position dedup repair when a producer
 //!    has emitted the *same* corner with multiple slot indices —
@@ -714,7 +714,7 @@ pub struct DegenerateDropReport {
 /// that intentionally include hairline strips between thicker
 /// regions. The strict bit-exact rule lets callers run this repair
 /// without that risk; callers who specifically want zero-cross
-/// culling can pre-filter via a manual walk of [`crate::validate`]'s
+/// culling can pre-filter via a manual walk of [`fn@crate::validate`]'s
 /// orientation report.
 pub fn repair_drop_degenerate_triangles(scene: &mut Scene3D) -> DegenerateDropReport {
     let mut report = DegenerateDropReport::default();
@@ -1808,7 +1808,7 @@ pub struct TranslateOctantReport {
 /// The 1989 spec says: *"The object represented must be located in
 /// the all-positive octant. In other words, all vertex coordinates
 /// must be positive-definite (nonnegative and nonzero) numbers."*
-/// [`crate::validate`] surfaces facets that break this under
+/// [`fn@crate::validate`] surfaces facets that break this under
 /// [`crate::ValidationReport::positive_octant_defects`] (opt-in via
 /// [`crate::ValidationOptions::check_positive_octant`]). This is the
 /// matching mutating fix-up: it computes a single component-wise
@@ -2053,7 +2053,7 @@ pub struct WindingConsistencyReport {
     /// "unable to repair" case for non-orientable surfaces (Möbius-
     /// strip-like), but is also incremented when a flip would
     /// invalidate a previously-set face's orientation. Such edges
-    /// remain flagged by [`crate::validate`]; the caller can re-run
+    /// remain flagged by [`fn@crate::validate`]; the caller can re-run
     /// `validate` after this pass to confirm.
     pub conflicting_edges: usize,
 }
@@ -2070,7 +2070,7 @@ pub struct WindingConsistencyReport {
 /// — every manifold edge walked in opposite directions by its two
 /// incident triangles — is this pass.
 ///
-/// [`crate::validate`] surfaces the mesh-wide invariant under
+/// [`fn@crate::validate`] surfaces the mesh-wide invariant under
 /// [`crate::ValidationReport::inconsistent_winding_edges`] (on by
 /// default via
 /// [`crate::ValidationOptions::check_consistent_winding`]). This is
@@ -2102,7 +2102,7 @@ pub struct WindingConsistencyReport {
 ///    alone. Such conflicts arise on non-orientable surfaces
 ///    (Möbius-strip-like) where no single global winding satisfies
 ///    every edge constraint; the caller should re-run
-///    [`crate::validate`] to surface the remaining offenders.
+///    [`fn@crate::validate`] to surface the remaining offenders.
 ///
 /// ## Flip representation
 ///
@@ -2455,7 +2455,7 @@ pub struct TJunctionSplitReport {
 /// 2. For each face `(A, B, C)`, test each of its three edges for
 ///    *foreign* splitting vertices — vertex keys from step 1 that
 ///    are not `A`, `B` or `C` and that satisfy the geometric
-///    [`point_strictly_on_segment_t`] predicate at the configured
+///    `point_strictly_on_segment_t` predicate at the configured
 ///    `eps`. Edges with non-finite positions or degenerate length
 ///    (`|edge|² == 0`) are skipped.
 /// 3. Pick the *single* edge of the face with the most splitting
@@ -2865,7 +2865,7 @@ fn collect_triangles(scene: &Scene3D) -> Vec<CollectedTri> {
 ///
 /// The sum is still well-defined for an open mesh, but its value then
 /// depends on where the origin sits relative to the hole(s) and is not
-/// a meaningful volume. [`crate::validate`]'s `watertight` rule (or
+/// a meaningful volume. [`fn@crate::validate`]'s `watertight` rule (or
 /// [`boundary_loops`] returning empty) is the precondition for reading
 /// [`Self::signed_volume`] as an enclosed volume; this report does not
 /// itself decide watertightness.

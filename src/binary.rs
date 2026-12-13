@@ -17,7 +17,7 @@
 //! `attribute_byte_count` is "specified to be set to zero" by the
 //! original 3D Systems spec, but vendor extensions (Materialise /
 //! VisCAM / SolidView) repurpose it for per-face colour. We surface
-//! the raw two-byte payloads on the parsed [`Mesh::extras`] field as
+//! the raw two-byte payloads on the parsed `Mesh::extras` field as
 //! a single hex string so they survive a parse → reserialise round
 //! trip without us having to commit to any one vendor's interpretation.
 

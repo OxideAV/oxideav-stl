@@ -708,8 +708,8 @@ pub struct ValidationOptions {
     /// counterclockwise order when looking at the object from the
     /// outside" and "must be consistent"; this is the mesh-wide
     /// (neighbour-relative) form of that rule, distinct from the
-    /// per-facet stored-normal-vs-winding [`check_facet_orientation`]
-    /// rule and from the undirected-edge [`check_watertight`] rule.
+    /// per-facet stored-normal-vs-winding `check_facet_orientation`
+    /// rule and from the undirected-edge `check_watertight` rule.
     /// Uses bit-exact `f32` position equality like the watertight
     /// check.
     pub check_consistent_winding: bool,

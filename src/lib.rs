@@ -15,7 +15,7 @@
 //! beyond "all-positive octant" (an SLA-era artefact). Modern slicers
 //! and authoring tools treat STL as Z-up + millimetres, which matches
 //! the prevailing additive-manufacturing toolchain. We surface that
-//! convention on the decoded [`Scene3D`] via
+//! convention on the decoded [`Scene3D`](oxideav_mesh3d::Scene3D) via
 //! [`Axis::PosZ`](oxideav_mesh3d::Axis::PosZ) and
 //! [`Unit::Millimetres`](oxideav_mesh3d::Unit::Millimetres);
 //! downstream consumers that prefer glTF defaults (Y-up, metres) read

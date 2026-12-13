@@ -1,7 +1,7 @@
 //! Byte-stream-level binary-STL header inspector.
 //!
 //! [`inspect_binary_header`] walks a binary STL byte slice WITHOUT
-//! constructing a [`Scene3D`]; it returns a typed
+//! constructing a [`Scene3D`](oxideav_mesh3d::Scene3D); it returns a typed
 //! [`BinaryHeaderReport`] summarising the header layout and the
 //! distribution of the per-triangle `uint16` attribute-byte-count
 //! slot.
