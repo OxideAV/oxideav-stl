@@ -5667,12 +5667,12 @@ mod tests {
         let mut scene = scene_with_primitives(vec![triangle_with_corner([-1.0, -1.0, -1.0])]);
         let r = repair_translate_to_positive_octant(&mut scene, -42.0);
         // Clamps to the default margin, so post-shift min is +margin.
-        for axis in 0..3 {
+        for (axis, &delta) in r.delta.iter().enumerate() {
             let expected = DEFAULT_POSITIVE_OCTANT_MARGIN + 1.0;
             assert!(
-                (r.delta[axis] - expected).abs() < 1e-9,
+                (delta - expected).abs() < 1e-9,
                 "delta[{axis}] = {} ≠ {}",
-                r.delta[axis],
+                delta,
                 expected
             );
         }
